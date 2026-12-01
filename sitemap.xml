@@ -1,16 +1,19 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
-    <loc>https://dlwnsdyd1128.github.io/age-calculator/</loc>
+    <loc>https://age-calculator-y9d.pages.dev/</loc>
   </url>
-
   <url>
-    <loc>https://dlwnsdyd1128.github.io/age-calculator/date-difference.html</loc>
+    <loc>https://age-calculator-y9d.pages.dev/date-difference.html</loc>
   </url>
-
   <url>
-    <loc>https://dlwnsdyd1128.github.io/age-calculator/birthday-countdown.html</loc>
+    <loc>https://age-calculator-y9d.pages.dev/birthday-countdown.html</loc>
   </url>
-
+  <url>
+    <loc>https://age-calculator-y9d.pages.dev/about.html</loc>
+  </url>
+  <url>
+    <loc>https://age-calculator-y9d.pages.dev/privacy.html</loc>
+  </url>
 </urlset>
