@@ -4,226 +4,765 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chronological Age Calculator - Free Online Age Calculator</title>
-<meta name="description" content="Calculate your exact chronological age in years, months and days. Free online age calculator for birthdays, school assessments and testing.">
+<title>Chronological Age Calculator - Exact Age in Years, Months and Days</title>
+<meta name="description" content="Calculate your chronological age in years, months, days and weeks. Find your exact age, total days lived and countdown to your next birthday. Free online calculator.">
+<link rel="canonical" href="https://dlwnsdyd1128.github.io/age-calculator/">
+
 <style>
 * { box-sizing: border-box; }
+
+:root {
+  --blue: #2563eb;
+  --dark: #172033;
+  --muted: #64748b;
+  --border: #e2e8f0;
+}
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   background: #f4f7fb;
-  color: #1e293b;
+  color: var(--dark);
 }
+
 header {
-  background: #fff;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 20px;
-  text-align: center;
-  font-size: 22px;
-  font-weight: bold;
-  color: #2563eb;
+  background: white;
+  border-bottom: 1px solid var(--border);
 }
+
+.nav {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 15px;
+  font-size: 14px;
+}
+
 main {
-  max-width: 760px;
+  max-width: 850px;
   margin: 40px auto;
-  padding: 20px;
+  padding: 0 20px;
 }
+
+.hero {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.tag {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
 h1 {
-  text-align: center;
-  font-size: 30px;
+  font-size: 36px;
+  line-height: 1.2;
+  margin: 20px 0 12px;
 }
+
+h2 {
+  font-size: 23px;
+  margin-top: 0;
+}
+
+h3 {
+  font-size: 17px;
+}
+
+p, li {
+  line-height: 1.8;
+}
+
 .subtitle {
-  text-align: center;
-  color: #64748b;
-  line-height: 1.6;
+  color: var(--muted);
+  font-size: 16px;
 }
+
 .card {
   background: white;
-  border-radius: 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
   padding: 28px;
-  margin: 25px 0;
-  box-shadow: 0 4px 20px #00000008;
+  margin: 24px 0;
+  box-shadow: 0 6px 25px #00000006;
 }
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
 label {
   display: block;
+  font-size: 14px;
   font-weight: bold;
-  margin: 18px 0 8px;
+  margin-bottom: 10px;
 }
+
 input {
   width: 100%;
-  padding: 14px;
-  font-size: 17px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  background: white;
-}
-button {
-  width: 100%;
+  min-width: 0;
   padding: 15px;
-  margin-top: 24px;
-  background: #2563eb;
+  font-size: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: white;
+  color: var(--dark);
+}
+
+input:focus {
+  outline: 2px solid #93c5fd;
+  border-color: var(--blue);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 9px;
+  padding: 13px 18px;
+  font-weight: bold;
+}
+
+.primary {
+  width: 100%;
+  background: var(--blue);
   color: white;
   border: none;
-  border-radius: 8px;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-}
-button:hover { background: #1d4ed8; }
-#result {
-  display: none;
   margin-top: 24px;
-  padding: 20px;
+  padding: 17px;
+  font-size: 17px;
+}
+
+.primary:hover {
+  background: #1d4ed8;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.secondary {
+  flex: 1;
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.secondary:hover {
+  background: #f1f5f9;
+}
+
+#error {
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+#result {
+  margin-top: 26px;
+}
+
+.result-main {
   background: #eff6ff;
-  border-radius: 12px;
+  border-radius: 14px;
+  padding: 24px;
   text-align: center;
 }
+
 .numbers {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 12px;
 }
+
 .number {
   background: white;
-  padding: 15px 5px;
-  border-radius: 10px;
+  border-radius: 12px;
+  padding: 20px 5px;
 }
+
 .number strong {
   display: block;
-  font-size: 32px;
-  color: #2563eb;
+  color: var(--blue);
+  font-size: 38px;
 }
-.number span { color: #64748b; }
-p { line-height: 1.7; }
+
+.number span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.stat {
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.stat span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.stat strong {
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+
+.birthday {
+  margin-top: 18px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.birthday strong {
+  color: #15803d;
+  font-size: 24px;
+}
+
+.copy {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+details {
+  border-bottom: 1px solid var(--border);
+  padding: 17px 0;
+}
+
+details:last-child {
+  border-bottom: none;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+  line-height: 1.6;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  text-align: left;
+  padding: 13px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: #f1f5f9;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
 footer {
   text-align: center;
-  color: #64748b;
-  padding: 30px;
-  font-size: 14px;
+  padding: 30px 20px;
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  background: white;
+}
+
+footer a {
+  color: var(--blue);
+  text-decoration: none;
+  margin: 0 8px;
+}
+
+@media (max-width: 600px) {
+  main {
+    margin: 24px auto;
+    padding: 0 14px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  .number strong {
+    font-size: 30px;
+  }
+
+  .result-main {
+    padding: 16px;
+  }
+
+  .stat strong {
+    font-size: 19px;
+  }
+
+  nav a {
+    margin-left: 0;
+    margin-right: 12px;
+  }
 }
 </style>
 </head>
+
 <body>
 
-<header>Age Calculator</header>
+<header>
+  <div class="nav">
+    <div class="logo">Age Calculator</div>
+    <nav>
+      <a href="#calculator">Calculator</a>
+      <a href="#guide">How It Works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
 
 <main>
-<h1>Chronological Age Calculator</h1>
-<p class="subtitle">
-Calculate your exact age in years, months and days.
-Free, fast and easy to use.
-</p>
 
-<div class="card">
-  <label for="birth">Date of Birth</label>
-  <input type="date" id="birth">
+<section class="hero">
+  <span class="tag">Free Online Calculator</span>
+  <h1>Chronological Age Calculator</h1>
+  <p class="subtitle">
+    Calculate your exact age in years, months and days.
+    Discover your total days lived and next birthday.
+  </p>
+</section>
 
-  <label for="target">Calculate Age On (Test Date)</label>
-  <input type="date" id="target">
+<section class="card" id="calculator">
+  <h2>Calculate Your Age</h2>
 
-  <button onclick="calculateAge()">Calculate Age</button>
-
-  <div id="result" aria-live="polite">
-    <h2>Your Chronological Age</h2>
-    <div class="numbers">
-      <div class="number">
-        <strong id="years">0</strong>
-        <span>Years</span>
+  <form id="ageForm">
+    <div class="fields">
+      <div>
+        <label for="birth">Date of Birth</label>
+        <input type="date" id="birth" required>
       </div>
-      <div class="number">
-        <strong id="months">0</strong>
-        <span>Months</span>
-      </div>
-      <div class="number">
-        <strong id="days">0</strong>
-        <span>Days</span>
+
+      <div>
+        <label for="target">Calculate Age On (Test Date)</label>
+        <input type="date" id="target" required>
       </div>
     </div>
-    <p id="total"></p>
+
+    <button class="primary" type="submit">
+      Calculate Age
+    </button>
+
+    <div class="actions">
+      <button class="secondary" type="button" id="todayBtn">
+        Use Today's Date
+      </button>
+
+      <button class="secondary" type="button" id="resetBtn">
+        Reset
+      </button>
+    </div>
+  </form>
+
+  <p id="error" role="alert" hidden></p>
+
+  <div id="result" aria-live="polite" hidden>
+
+    <div class="result-main">
+      <h2>Your Chronological Age</h2>
+
+      <div class="numbers">
+        <div class="number">
+          <strong id="years">0</strong>
+          <span>Years</span>
+        </div>
+
+        <div class="number">
+          <strong id="months">0</strong>
+          <span>Months</span>
+        </div>
+
+        <div class="number">
+          <strong id="days">0</strong>
+          <span>Days</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span>Total Completed Months</span>
+        <strong id="totalMonths">0</strong>
+      </div>
+
+      <div class="stat">
+        <span>Total Completed Weeks</span>
+        <strong id="totalWeeks">0</strong>
+      </div>
+
+      <div class="stat">
+        <span>Total Days</span>
+        <strong id="totalDays">0</strong>
+      </div>
+
+      <div class="stat">
+        <span>Total Hours (24h/day)</span>
+        <strong id="totalHours">0</strong>
+      </div>
+    </div>
+
+    <div class="birthday">
+      <p>Next Birthday</p>
+      <strong id="birthdayCountdown"></strong>
+      <p id="birthdayDate"></p>
+    </div>
+
+    <button class="secondary copy" id="copyBtn" type="button">
+      Copy Results
+    </button>
+
+    <p id="copyStatus" class="note" role="status"></p>
+
   </div>
-</div>
 
-<div class="card">
-<h2>What Is Chronological Age?</h2>
-<p>
-Chronological age is the amount of time that has passed
-since a person's date of birth. It is commonly expressed
-in years, months and days.
-</p>
+  <p class="note">
+    Free to use. No registration required.
+    Your entered dates are processed in your browser.
+  </p>
+</section>
 
-<h2>How to Calculate Chronological Age</h2>
-<ol>
-  <li>Enter your date of birth.</li>
-  <li>Select the date you want to calculate your age on.</li>
-  <li>Click Calculate Age to see your results.</li>
-</ol>
+<section class="card" id="guide">
+  <h2>What Is Chronological Age?</h2>
 
-<h2>Frequently Asked Questions</h2>
+  <p>
+    Chronological age is the amount of time that has
+    passed since a person's date of birth. It is
+    commonly expressed in years, months and days.
+    Unlike biological age, chronological age is
+    based on calendar dates rather than physical
+    development or health.
+  </p>
 
-<h3>What is a chronological age calculator used for?</h3>
-<p>
-It can be used for school assessments, developmental
-evaluations, birthdays and general age calculations.
-Some standardized assessments require their own
-specific age calculation rules.
-</p>
+  <h2>How to Calculate Chronological Age</h2>
 
-<h3>Is this age calculator free?</h3>
-<p>Yes. This calculator is completely free to use.</p>
+  <ol>
+    <li>Enter your date of birth.</li>
+    <li>Select your calculation date or test date.</li>
+    <li>Click the Calculate Age button.</li>
+    <li>View your age and additional time statistics.</li>
+  </ol>
 
-<h3>Is my personal information stored?</h3>
-<p>
-The calculator processes your dates directly in your
-browser and does not send them to a server.
-</p>
-</div>
+  <h2>How This Calculator Works</h2>
+
+  <p>
+    This calculator measures completed calendar
+    months and the remaining days between two dates.
+    Twelve completed months are counted as one year.
+    When a month does not contain the original birth
+    day, the last day of that month is used.
+  </p>
+
+  <p>
+    Leap years and different month lengths are
+    included. Total days are calculated using
+    calendar dates in UTC to avoid daylight saving
+    time differences.
+  </p>
+
+  <h2>Chronological Age Examples</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Birth Date</th>
+          <th>Test Date</th>
+          <th>Age</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Jan 15, 2000</td>
+          <td>Jan 15, 2025</td>
+          <td>25y 0m 0d</td>
+        </tr>
+        <tr>
+          <td>Mar 10, 2010</td>
+          <td>Jun 15, 2025</td>
+          <td>15y 3m 5d</td>
+        </tr>
+        <tr>
+          <td>Jan 31, 2025</td>
+          <td>Feb 28, 2025</td>
+          <td>0y 1m 0d</td>
+        </tr>
+        <tr>
+          <td>Feb 29, 2020</td>
+          <td>Feb 28, 2025</td>
+          <td>5y 0m 0d</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Who Can Use This Calculator?</h2>
+
+  <p>
+    Parents, teachers, students and professionals
+    can use this tool to calculate age on a specific
+    date for general reference, birthdays and
+    educational purposes.
+  </p>
+
+  <p>
+    Official assessments, legal age requirements
+    and clinical evaluations may use different
+    calculation rules. Always follow the applicable
+    official guidelines.
+  </p>
+</section>
+
+<section class="card" id="faq">
+  <h2>Frequently Asked Questions</h2>
+
+  <details>
+    <summary>What is my chronological age?</summary>
+    <p>
+      Your chronological age is the time between
+      your birth date and a selected reference date,
+      expressed in years, months and days.
+    </p>
+  </details>
+
+  <details>
+    <summary>How do I calculate age on a test date?</summary>
+    <p>
+      Enter your birth date and the date of the
+      assessment in the test date field. Click
+      Calculate Age to view your age on that date.
+    </p>
+  </details>
+
+  <details>
+    <summary>Does the calculator account for leap years?</summary>
+    <p>
+      Yes. The calculation includes leap years and
+      the actual number of days in each calendar month.
+    </p>
+  </details>
+
+  <details>
+    <summary>What happens if I was born on February 29?</summary>
+    <p>
+      This calculator uses February 28 as the
+      anniversary in non-leap years. Legal and
+      assessment rules may use a different convention.
+    </p>
+  </details>
+
+  <details>
+    <summary>Can I calculate my age on a future date?</summary>
+    <p>
+      Yes. Select any valid future calculation date
+      to find out how old you will be on that day.
+    </p>
+  </details>
+
+  <details>
+    <summary>What is the difference between chronological and biological age?</summary>
+    <p>
+      Chronological age measures elapsed calendar
+      time. Biological age refers to the condition
+      and functioning of the body and may differ
+      from chronological age.
+    </p>
+  </details>
+
+  <details>
+    <summary>Is this calculator free?</summary>
+    <p>
+      Yes. You can use this calculator without
+      payment or registration.
+    </p>
+  </details>
+
+  <details>
+    <summary>Are my birth date and results stored?</summary>
+    <p>
+      This calculator does not transmit or save
+      the dates you enter. Calculations take place
+      directly in your browser.
+    </p>
+  </details>
+</section>
+
+<section class="card" id="about">
+  <h2>About This Calculator</h2>
+  <p>
+    Age Calculator is a free online tool designed
+    to make calendar age calculations simple,
+    accessible and easy to understand.
+  </p>
+</section>
+
+<section class="card" id="privacy">
+  <h2>Privacy Information</h2>
+  <p>
+    The calculator processes entered dates locally
+    in your browser. This page does not currently
+    include advertising or analytics scripts.
+    The hosting provider may process standard
+    technical information when serving the website.
+  </p>
+</section>
+
 </main>
 
 <footer>
-© 2026 Age Calculator. All rights reserved.
+  <p>
+    <a href="#calculator">Calculator</a>
+    <a href="#about">About</a>
+    <a href="#privacy">Privacy</a>
+  </p>
+  <p>
+    &copy; <span id="yearNow"></span> Age Calculator.
+    All rights reserved.
+  </p>
 </footer>
 
 <script>
-const today = new Date();
-document.getElementById("target").value =
-  today.getFullYear() + "-" +
-  String(today.getMonth() + 1).padStart(2, "0") + "-" +
-  String(today.getDate()).padStart(2, "0");
+const $ = id => document.getElementById(id);
+const DAY = 86400000;
+let lastResult = "";
+
+function todayString() {
+  const d = new Date();
+  return d.getFullYear() + "-" +
+    String(d.getMonth() + 1).padStart(2, "0") + "-" +
+    String(d.getDate()).padStart(2, "0");
+}
+
+function setToday() {
+  $("target").value = todayString();
+}
+
+function parseDate(value) {
+  if (!value) return null;
+  const d = new Date(value + "T00:00:00Z");
+  return Number.isFinite(d.getTime()) ? d : null;
+}
 
 function addMonths(date, count) {
   const d = new Date(date.getTime());
-  const day = d.getUTCDate();
+  const originalDay = d.getUTCDate();
+
   d.setUTCDate(1);
   d.setUTCMonth(d.getUTCMonth() + count);
+
   const last = new Date(d.getTime());
   last.setUTCMonth(last.getUTCMonth() + 1);
   last.setUTCDate(0);
-  d.setUTCDate(Math.min(day, last.getUTCDate()));
+
+  d.setUTCDate(
+    Math.min(originalDay, last.getUTCDate())
+  );
+
   return d;
 }
 
-function calculateAge() {
-  const b = document.getElementById("birth").value;
-  const t = document.getElementById("target").value;
-  const result = document.getElementById("result");
-  result.style.display = "none";
+function formatNumber(number) {
+  return number.toLocaleString("en-US");
+}
 
-  if (!b || !t) {
-    alert("Please enter both dates.");
+function formatDate(date) {
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC"
+  });
+}
+
+function clearResult() {
+  $("result").hidden = true;
+  $("error").hidden = true;
+  $("copyStatus").textContent = "";
+  lastResult = "";
+}
+
+function showError(message) {
+  $("error").textContent = message;
+  $("error").hidden = false;
+}
+
+function calculateAge(event) {
+  event.preventDefault();
+  clearResult();
+
+  const birth = parseDate($("birth").value);
+  const target = parseDate($("target").value);
+
+  if (!birth || !target) {
+    showError("Please enter two valid dates.");
     return;
   }
 
-  const birth = new Date(b + "T00:00:00Z");
-  const target = new Date(t + "T00:00:00Z");
-
   if (target < birth) {
-    alert("The calculation date cannot be before the birth date.");
+    showError(
+      "The calculation date cannot be before the birth date."
+    );
     return;
   }
 
   let totalMonths =
-    (target.getUTCFullYear() - birth.getUTCFullYear()) * 12 +
-    target.getUTCMonth() - birth.getUTCMonth();
+    (target.getUTCFullYear() -
+     birth.getUTCFullYear()) * 12 +
+    target.getUTCMonth() -
+    birth.getUTCMonth();
 
   if (addMonths(birth, totalMonths) > target) {
     totalMonths--;
@@ -231,20 +770,96 @@ function calculateAge() {
 
   const years = Math.floor(totalMonths / 12);
   const months = totalMonths % 12;
+
   const days = Math.round(
-    (target - addMonths(birth, totalMonths)) / 86400000
+    (target - addMonths(birth, totalMonths)) / DAY
   );
 
-  const totalDays = Math.round((target - birth) / 86400000);
+  const totalDays = Math.round(
+    (target - birth) / DAY
+  );
 
-  document.getElementById("years").textContent = years;
-  document.getElementById("months").textContent = months;
-  document.getElementById("days").textContent = days;
-  document.getElementById("total").textContent =
-    "Total age in days: " + totalDays.toLocaleString("en-US");
+  const totalWeeks = Math.floor(totalDays / 7);
+  const totalHours = totalDays * 24;
 
-  result.style.display = "block";
+  let birthday = addMonths(birth, years * 12);
+
+  if (birthday < target) {
+    birthday = addMonths(birth, (years + 1) * 12);
+  }
+
+  const daysUntilBirthday = Math.round(
+    (birthday - target) / DAY
+  );
+
+  $("years").textContent = years;
+  $("months").textContent = months;
+  $("days").textContent = days;
+
+  $("totalMonths").textContent =
+    formatNumber(totalMonths);
+
+  $("totalWeeks").textContent =
+    formatNumber(totalWeeks);
+
+  $("totalDays").textContent =
+    formatNumber(totalDays);
+
+  $("totalHours").textContent =
+    formatNumber(totalHours);
+
+  $("birthdayCountdown").textContent =
+    daysUntilBirthday === 0
+    ? "Happy Birthday!"
+    : daysUntilBirthday + " days remaining";
+
+  $("birthdayDate").textContent =
+    formatDate(birthday);
+
+  lastResult =
+    "Chronological Age: " +
+    years + " years, " +
+    months + " months, " +
+    days + " days\n" +
+    "Total months: " + formatNumber(totalMonths) + "\n" +
+    "Total weeks: " + formatNumber(totalWeeks) + "\n" +
+    "Total days: " + formatNumber(totalDays) + "\n" +
+    "Next birthday: " + formatDate(birthday) + "\n" +
+    "Days until birthday: " + daysUntilBirthday;
+
+  $("result").hidden = false;
 }
+
+$("ageForm").addEventListener(
+  "submit", calculateAge
+);
+
+$("todayBtn").addEventListener("click", () => {
+  setToday();
+  clearResult();
+});
+
+$("resetBtn").addEventListener("click", () => {
+  $("birth").value = "";
+  setToday();
+  clearResult();
+});
+
+$("birth").addEventListener("input", clearResult);
+$("target").addEventListener("input", clearResult);
+
+$("copyBtn").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(lastResult);
+    $("copyStatus").textContent = "Results copied!";
+  } catch {
+    $("copyStatus").textContent =
+      "Unable to copy. Please select and copy the results manually.";
+  }
+});
+
+setToday();
+$("yearNow").textContent = new Date().getFullYear();
 </script>
 
 </body>
