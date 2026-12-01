@@ -332,6 +332,30 @@ footer a {
   }
 }
 </style>
+  <!-- Google Analytics -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+
+function enableAnalytics() {
+  if (window.analyticsEnabled) return;
+  window.analyticsEnabled = true;
+
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtag/js?id=G-LGE6BYPLYT";
+  document.head.appendChild(script);
+
+  gtag("js", new Date());
+  gtag("config", "G-LGE6BYPLYT");
+}
+
+try {
+  if (localStorage.getItem("analyticsConsent") === "accepted") {
+    enableAnalytics();
+  }
+} catch (e) {}
+</script>
 </head>
 
 <body>
