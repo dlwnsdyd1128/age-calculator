@@ -9,6 +9,7 @@
 <link rel="canonical" href="https://age-calculator-y9d.pages.dev/">
 
 <style>
+nav { display:flex; flex-wrap:wrap; gap:10px; }
 * { box-sizing: border-box; }
 
 :root {
@@ -383,11 +384,12 @@ try {
 <header>
   <div class="nav">
     <div class="logo">Age Calculator</div>
-    <nav>
-<a href="#calculator">Calculator</a>
-<a href="date-difference.html">Date Difference</a>
-      <a href="birthday-countdown.html">Birthday Countdown</a>
-      <a href="#guide">How It Works</a>
+    <nav aria-label="Main navigation">
+      <a href="./">Age Calculator</a>
+      <a href="date-difference">Date Difference</a>
+      <a href="birthday-countdown">Birthday Countdown</a>
+      <a href="age-difference">Age Difference</a>
+      <a href="date-add-subtract">Add / Subtract Dates</a>
       <a href="#faq">FAQ</a>
     </nav>
   </div>
@@ -681,19 +683,20 @@ try {
   <p>
     The calculator processes entered dates locally
     in your browser. This site uses Google advertising services and optional Google Analytics.
-    See our <a href="privacy.html">Privacy Policy</a> for details.
+    See our <a href="privacy">Privacy Policy</a> for details.
     The hosting provider may process standard
     technical information when serving the website.
   </p>
 </section>
 
+<section class="card"><h2>More Free Date Calculators</h2><ul><li><a href="date-difference">Date Difference</a></li><li><a href="birthday-countdown">Birthday Countdown</a></li><li><a href="age-difference">Age Difference</a></li><li><a href="date-add-subtract">Add / Subtract Dates</a></li></ul></section>
 </main>
 
 <footer>
   <p>
     <a href="#calculator">Calculator</a>
-    <a href="about.html">About Us</a>
-    <a href="privacy.html">Privacy Policy</a>
+    <a href="about">About Us</a>
+    <a href="privacy">Privacy Policy</a>
   </p>
   <p>
     &copy; <span id="yearNow"></span> Age Calculator.
@@ -909,7 +912,7 @@ $("yearNow").textContent = new Date().getFullYear();
       We use analytics cookies to understand website traffic
       and improve our services. You can accept or decline
       optional analytics cookies.
-      <a href="privacy.html">Privacy Policy</a>
+      <a href="privacy">Privacy Policy</a>
     </p>
 
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
