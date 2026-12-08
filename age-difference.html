@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Age Difference Calculator - Compare Two Birth Dates</title><meta name="description" content="Calculate the age gap between two people in years, months, days, total weeks and days using their dates of birth."><link rel="canonical" href="https://age-calculator-y9d.pages.dev/age-difference"><style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f7fb;
+  color: #172033;
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.nav {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: #2563eb;
+  font-size: 23px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+nav a {
+  color: #64748b;
+  font-size: 14px;
+  text-decoration: none;
+  margin-right: 12px;
+}
+
+main {
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.tag {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 23px;
+  margin-top: 0;
+}
+
+p, li {
+  line-height: 1.8;
+}
+
+.subtitle {
+  color: #64748b;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 28px;
+  margin: 24px 0;
+  box-shadow: 0 6px 25px #00000006;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+input[type="date"] {
+  width: 100%;
+  min-width: 0;
+  padding: 15px;
+  font-size: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: white;
+  color: #172033;
+}
+
+input:focus {
+  outline: 2px solid #93c5fd;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  font-weight: normal;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+}
+
+button {
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 14px;
+  border-radius: 9px;
+}
+
+.primary {
+  width: 100%;
+  margin-top: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  font-size: 17px;
+  padding: 17px;
+}
+
+.primary:hover {
+  background: #1d4ed8;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.secondary {
+  flex: 1;
+  background: white;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+}
+
+.secondary:hover {
+  background: #f1f5f9;
+}
+
+.result-main {
+  margin-top: 24px;
+  padding: 25px;
+  background: #eff6ff;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.big-number {
+  display: block;
+  font-size: 52px;
+  font-weight: bold;
+  color: #2563eb;
+  overflow-wrap: anywhere;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.stat {
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.stat span {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.stat strong {
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+
+.duration {
+  margin-top: 18px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  text-align: center;
+}
+
+.duration strong {
+  color: #15803d;
+  font-size: 22px;
+}
+
+.copy {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.note {
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+#error {
+  color: #b91c1c;
+}
+
+details {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 17px 0;
+}
+
+details:last-child {
+  border-bottom: none;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+  line-height: 1.6;
+}
+
+a {
+  color: #2563eb;
+}
+
+.tool-link {
+  display: block;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.tool-link:hover {
+  background: #eff6ff;
+}
+
+footer {
+  background: white;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+footer a {
+  margin: 0 8px;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  main {
+    margin: 24px auto;
+    padding: 0 14px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  .big-number {
+    font-size: 42px;
+  }
+
+  .stat {
+    padding: 13px;
+  }
+
+  .stat strong {
+    font-size: 19px;
+  }
+}
+nav{display:flex;flex-wrap:wrap;gap:10px} input[type=number],select{width:100%;min-width:0;padding:15px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:white;color:#172033}.result-main strong{display:block;font-size:clamp(22px,5vw,36px);color:#2563eb;overflow-wrap:anywhere}.fields>div{min-width:0} [hidden]{display:none!important}</style><script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+
+function enableAnalytics() {
+  if (window.analyticsEnabled) return;
+  window.analyticsEnabled = true;
+
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtag/js?id=G-LGE6BYPLYT";
+  document.head.appendChild(script);
+
+  gtag("js", new Date());
+  gtag("config", "G-LGE6BYPLYT");
+}
+
+try {
+  if (localStorage.getItem("analyticsConsent") === "accepted") {
+    enableAnalytics();
+  }
+} catch (e) {}
+</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9993046435443882" crossorigin="anonymous"></script></head>
+<body><header><div class="nav"><a class="logo" href="./">Age Calculator</a><nav aria-label="Main navigation"><a href="./">Age Calculator</a>
+      <a href="date-difference">Date Difference</a>
+      <a href="birthday-countdown">Birthday Countdown</a>
+      <a href="age-difference">Age Difference</a>
+      <a href="date-add-subtract">Add / Subtract Dates</a></nav></div></header>
+<main><section class="hero"><span class="tag">Free Online Calculator</span><h1>Age Difference Calculator</h1><p class="subtitle">Calculate the age gap between two people in years, months, days, total weeks and days using their dates of birth.</p></section>
+<section class="card" id="calculator"><h2>Calculate your result</h2><form id="toolForm"><div class="fields"><div><label for="first">First person's date of birth</label><input type="date" id="first" min="0001-01-01" max="9999-12-31" required></div><div><label for="second">Second person's date of birth</label><input type="date" id="second" min="0001-01-01" max="9999-12-31" required></div></div><button class="primary" type="submit">Calculate</button><div class="actions"><button class="secondary" type="reset">Reset</button></div></form><p id="error" role="alert" hidden></p><div id="result" aria-live="polite" hidden><div class="result-main"><strong id="resultText"></strong><p id="detail"></p></div><button id="copyBtn" class="secondary copy" type="button">Copy result</button><p id="copyStatus" role="status" class="note"></p></div><p class="note">Dates are calculated in your browser. Calendar days are counted, including weekends and holidays.</p></section>
+<section class="card"><h2>How to calculate an age gap</h2><p>Enter both dates of birth in either order. The calculator compares the earlier birth date with the later one, counts completed calendar months, then counts any remaining days. Twelve completed months are one year.</p><p>For example, May 15, 1995 and August 20, 2000 are 5 years, 3 months and 5 days apart. The person born in 1995 is older. If both birth dates match, the age gap is zero.</p><p>An age difference is fixed by the birth dates; the difference between two people's rounded ages today can vary depending on whether each has celebrated their birthday.</p></section><section class="card" id="faq"><h2>Frequently Asked Questions</h2><details><summary>Can I enter the younger person first?</summary><p>Yes. The tool automatically sorts the dates and identifies which person was born earlier.</p></details><details><summary>How are leap years and month ends handled?</summary><p>Calendar months are counted from the earlier date, using the last valid day when the target month is shorter. Total days include leap days automatically.</p></details><details><summary>Does this calculate compatibility or legal eligibility?</summary><p>No. It only calculates the calendar gap between two birth dates. It does not assess relationships or legal age rules.</p></details></section><section class="card"><h2>More Free Date Calculators</h2><ul><li><a href="./">Age Calculator</a></li><li><a href="date-difference">Date Difference</a></li><li><a href="birthday-countdown">Birthday Countdown</a></li><li><a href="date-add-subtract">Add / Subtract Dates</a></li></ul></section></main>
+<footer><p><a href="./">Home</a><a href="about">About Us</a><a href="privacy">Privacy Policy</a></p><p>&copy; 2026 Age Calculator.</p></footer><script>function parse(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s)||s.slice(0,4)==="0000")throw Error("Enter a valid date between years 1 and 9999.");const d=new Date(s+"T00:00:00Z");if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==s)throw Error("Enter a valid calendar date.");return d;}
+function shiftMonths(date,count){const d=new Date(+date),day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+count);const last=new Date(+d);last.setUTCMonth(last.getUTCMonth()+1);last.setUTCDate(0);d.setUTCDate(Math.min(day,last.getUTCDate()));return d;}
+function gap(a,b){const first=a<=b?a:b,last=a<=b?b:a;let m=(last.getUTCFullYear()-first.getUTCFullYear())*12+last.getUTCMonth()-first.getUTCMonth();if(shiftMonths(first,m)>last)m--;return {years:Math.floor(m/12),months:m%12,days:(last-shiftMonths(first,m))/86400000,totalDays:(last-first)/86400000,totalMonths:m};}
+function shift(date,sign,years,months,weeks,days){const nums=[years,months,weeks,days];if(!nums.every(x=>Number.isSafeInteger(x)&&x>=0&&x<=3650000))throw Error("Use non-negative whole numbers in the allowed range.");const d=shiftMonths(date,sign*(years*12+months));d.setUTCDate(d.getUTCDate()+sign*(weeks*7+days));if(!Number.isFinite(+d)||d.getUTCFullYear()<1||d.getUTCFullYear()>9999)throw Error("The result is outside years 1 to 9999.");return d;}
+const $=id=>document.getElementById(id);
+const fmt=d=>d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric",weekday:"long",timeZone:"UTC"});
+const n=x=>x.toLocaleString("en-US");
+const form=$("toolForm");
+function clear(){ $("result").hidden=true; $("error").hidden=true; $("copyStatus").textContent=""; }
+form.addEventListener("input",clear);
+form.addEventListener("reset",clear);
+form.addEventListener("submit",event=>{event.preventDefault();clear();try{const a=parse($("first").value),b=parse($("second").value),g=gap(a,b);$("resultText").textContent=g.years+" years, "+g.months+" months, "+g.days+" days";$("detail").textContent=(a<b?"The first person is older.":a>b?"The second person is older.":"Both people have the same birth date.")+" Total: "+n(g.totalDays)+" days; "+n(g.totalMonths)+" completed months; "+n(Math.floor(g.totalDays/7))+" weeks and "+g.totalDays%7+" days.";
+$("result").hidden=false;}catch(e){$("error").textContent=e.message;$("error").hidden=false;}});
+$("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("resultText").innerText+"\n"+$("detail").innerText);$("copyStatus").textContent="Results copied!";}catch{$("copyStatus").textContent="Please select and copy the results manually.";}});
+</script><div id="cookieBanner" style="
+  display:none;
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:#ffffff;
+  border-top:1px solid #e2e8f0;
+  box-shadow:0 -4px 20px #00000010;
+  padding:20px;
+  z-index:9999;
+  font-family:Arial,sans-serif;
+">
+  <div style="max-width:850px;margin:auto;">
+    <strong>Privacy & Cookie Settings</strong>
+    <p style="font-size:14px;line-height:1.6;color:#64748b;">
+      We use analytics cookies to understand website traffic
+      and improve our services. You can accept or decline
+      optional analytics cookies.
+      <a href="privacy">Privacy Policy</a>
+    </p>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button id="acceptCookies" style="
+        background:#2563eb;color:white;border:0;
+        padding:12px 20px;border-radius:8px;
+      ">Accept</button>
+
+      <button id="rejectCookies" style="
+        background:white;color:#334155;
+        border:1px solid #cbd5e1;
+        padding:12px 20px;border-radius:8px;
+      ">Decline</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const banner = document.getElementById("cookieBanner");
+
+  let consent = null;
+
+  try {
+    consent = localStorage.getItem("analyticsConsent");
+  } catch (e) {}
+
+  if (!consent) {
+    banner.style.display = "block";
+  }
+
+  document.getElementById("acceptCookies").addEventListener("click", function() {
+    try {
+      localStorage.setItem("analyticsConsent", "accepted");
+    } catch (e) {}
+
+    if (typeof enableAnalytics === "function") {
+      enableAnalytics();
+    }
+
+    banner.style.display = "none";
+  });
+
+  document.getElementById("rejectCookies").addEventListener("click", function() {
+    try {
+      localStorage.setItem("analyticsConsent", "rejected");
+    } catch (e) {}
+
+    banner.style.display = "none";
+  });
+})();
+</script>
+</body></html>
